@@ -47,7 +47,8 @@ SRC = \
 	exec/parsing/parcer.c \
 	exec/parsing/clean.c \
 	exec/utils/error.c \
-	exec/utils/free.c
+	exec/utils/free.c \
+	exec/utils/signal.c
 
 SRC := $(addprefix $(SRCDIR)/,$(SRC))
 OBJ := $(SRC:$(SRCDIR)/%.c=$(OBJDIR)/%.o)

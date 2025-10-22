@@ -14,6 +14,8 @@
 
 static void	execute_child(t_cmd *cmd, t_var **env, int in_fd, int pipe_fd[2])
 {
+	signal(SIGINT, SIG_DFL);
+	signal(SIGQUIT, SIG_DFL);
 	if (in_fd != STDIN_FILENO)
 	{
 		dup2(in_fd, STDIN_FILENO);

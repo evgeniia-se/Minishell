@@ -24,27 +24,10 @@ static t_cmd	*parse_line(char *line, t_var *env)
 	tokens = tokenize_line(line);
 	if (!tokens)
 		return (NULL);
-
 	commands = parcing(tokens);
 	free_token_list(tokens);
 
 	return (commands);
-}
-
-
-void	free_commands(t_cmd *commands)
-{
-	t_cmd	*current_node;
-	t_cmd	*next_node;
-
-	current_node = commands;
-	while (current_node)
-	{
-		next_node = current_node->next;
-		free_string_array(current_node->cmd);
-		free(current_node);
-		current_node = next_node;
-	}
 }
 
 // main
@@ -68,6 +51,11 @@ static int	shell_loop_iteration(t_var **env, int status)
 {
 	char	*line;
 
+	if (g_interrupted)///
+	{
+		g_interrupted = 0;
+		return (130);
+	}///
 	line = readline("minishell$ ");
 	if (!line)
 		return (-1);
@@ -84,6 +72,7 @@ int	main(int ac, char **av, char **envp)
 	(void)ac;
 	(void)av;
 	env = create_env(envp);
+	setup_signal_handlers();///
 	status = 0;
 	while (status != -1)
 		status = shell_loop_iteration(&env, status);

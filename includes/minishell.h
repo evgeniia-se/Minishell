@@ -27,6 +27,7 @@
 # include <readline/history.h>
 # include "libft.h"
 # include <stdbool.h>
+# include <signal.h>
 
 # define WORD 0
 # define REDIR_IN 1			// <
@@ -132,6 +133,7 @@ int		ft_strcmp(const char *s1, const char *s2);
 int		err_msg(const char *pfx, const char *msg, int code);
 void	free_string_array(char **array);
 void	free_and_null(t_tok_list *list);
-
+extern volatile sig_atomic_t g_interrupted;
+void setup_signal_handlers(void);
 
 #endif

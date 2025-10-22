@@ -20,7 +20,7 @@ t_var	*new_var(char *envp_line)
 	equal_pos = ft_strchr(envp_line, '=');
 	if (!equal_pos)
 		return (NULL);
-	new = malloc(sizeof(t_var));
+	new = ft_calloc(1, sizeof(t_var));
 	if (!new)
 		return (NULL);
 	new->name = ft_strndup(envp_line, equal_pos - envp_line);

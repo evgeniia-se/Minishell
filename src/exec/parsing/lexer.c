@@ -55,11 +55,11 @@ int	get_token_len(char *str)
 	return (i);
 }
 
-char *extract_quoted(char *str, int len)
+char	*extract_quoted(char *str, int len)
 {
-	char *result;
-	int i;
-	int j;
+	char	*result;
+	int		i;
+	int		j;
 
 	if (str[0] != '\"' && str[0] != '\'')
 		return (ft_substr(str, 0, len));
